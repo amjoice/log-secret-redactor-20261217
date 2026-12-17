@@ -38,8 +38,10 @@
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 
-const name = readdirSync('/input').find((f) => f.endsWith('.in'));
-const t = readFileSync('/input/' + name, 'latin1');
+const inDir = process.env.MAKEFUN_INPUT_DIR || '/input';
+const outDir = process.env.MAKEFUN_OUTPUT_DIR || '/output';
+const name = readdirSync(inDir).find((f) => f.endsWith('.in'));
+const t = readFileSync(inDir + '/' + name, 'latin1');
 const n = t.length;
 
 // Character classes, indexed by byte value.
@@ -119,4 +121,4 @@ out += t.slice(emit);
 // Pass 3: cards.
 out = out.replace(/\b(?:\d{4}[- ]?){3}\d{4}\b/g, '[CARD]');
 
-writeFileSync('/output/' + name.slice(0, -3) + '.out', out, 'latin1');
+writeFileSync(outDir + '/' + name.slice(0, -3) + '.out', out, 'latin1');
